@@ -56,9 +56,13 @@ function getStyles(colors: typeof Colors.light) {
       color: colors.primaryForeground,
       opacity: 0.8,
     },
-    content: {
+    scrollView: {
       flex: 1,
+    },
+    content: {
+      flexGrow: 1,
       padding: 24,
+      paddingBottom: 40,
     },
     form: {},
     inputContainer: {
@@ -207,7 +211,11 @@ export default function SignUpScreen() {
             <Text style={styles.subtitle}>Join MealMind AI today</Text>
           </View>
         </View>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
 
         <View style={styles.form}>
           <View style={styles.socialSignInContainer}>
